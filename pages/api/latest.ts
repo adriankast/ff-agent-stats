@@ -1,7 +1,7 @@
 // Next.js API route support: https://nextjs.org/docs/api-routes/introduction
 import type { NextApiRequest, NextApiResponse } from "next";
 import { runCorsMiddleware } from "./_corsMiddleware";
-import { fetchMissions } from "./_fetchMissions";
+import { fetchMissions, sendFetchError } from "./_fetchMissions";
 
 type LatestStatsT = {
   year: number;
@@ -53,7 +53,13 @@ export default async function handler(
   const nowUTC = new Date()
   const today = toGermanTimezoneDate(nowUTC)
 
-  const missions = await fetchMissions(id, today.year);
+  let missions;
+  try {
+    missions = await fetchMissions(id, today.year);
+  } catch (err) {
+    sendFetchError(res, err);
+    return;
+  }
 
   const missionDates = missions.map(mission => toGermanTimezoneDate(new Date(mission.alarmDate)));
   const monthMissionDates = missionDates.filter((missionDate) => missionDate.month === today.month)

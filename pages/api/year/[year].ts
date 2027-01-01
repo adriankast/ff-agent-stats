@@ -1,5 +1,5 @@
 import type { NextApiRequest, NextApiResponse } from 'next'
-import { fetchMissions } from "../_fetchMissions"
+import { fetchMissions, sendFetchError } from "../_fetchMissions"
 import { runCorsMiddleware } from '../_corsMiddleware'
 
 type YearStatsT = {
@@ -30,16 +30,22 @@ export default async function handler(
       });
     return;
   }
-  if (!year || typeof year === "object") {
+  if (!year || typeof year === "object" || !/^\d{4}$/.test(year)) {
     res
       .status(422)
       .json({
-        message: "Year has to be given in the api path",
+        message: "Year has to be given in the api path as a four-digit number",
       });
     return;
   }
 
-  const missions = await fetchMissions(id, Number.parseInt(year));
+  let missions;
+  try {
+    missions = await fetchMissions(id, Number.parseInt(year));
+  } catch (err) {
+    sendFetchError(res, err);
+    return;
+  }
   
   res.status(200).json({ year: missions.length });
 }
