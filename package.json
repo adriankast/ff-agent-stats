@@ -6,13 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint ."
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.3",
     "autoprefixer": "^10.4.22",
     "cors": "^2.8.5",
-    "next": "^16.4.0",
+    "next": "^16.5.3",
     "postcss": "^8.5.23",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
@@ -25,6 +25,6 @@
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "eslint": "^9.39.5",
-    "eslint-next-config": "^1.0.3"
+    "eslint-config-next": "^16.5.3"
   }
 }
